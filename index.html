@@ -343,7 +343,7 @@ function plant(){
 }
 /* wall, tree and falling snow, relit every frame by the lantern */
 function scene(px,py){
-  const on=still?1:Math.max(0,Math.min(1,(t-LAND)/1.8)),v=avg.map(z=>Math.min(255,z*1.15)|0);
+  const on=still?1:Math.max(0,Math.min(1,(t-LAND)/1.8)),pk=Math.max(1,...avg),v=avg.map(z=>z*Math.min(1.15,135/pk)|0);
   g.drawImage(wall,0,0,w,h);
   /* a slow ripple of light travels outward through the pattern */
   const u=stamps.u;for(const m of motifs){const c=still?0:Math.max(0,Math.cos(m.q/(rad*.62)-t*1.05));g.globalAlpha=.26+.6*c*c*c*on;g.drawImage(stamps[m.k],m.x-u/2,m.y-u/2,u,u)}
